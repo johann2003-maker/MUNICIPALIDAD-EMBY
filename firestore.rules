@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function activeUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && myProfile().activo == true;
+    }
+
+    function isAdmin() {
+      return activeUser() && myProfile().rol == 'administrador';
+    }
+
+    function isNotifier() {
+      return activeUser() && myProfile().rol == 'notificador';
+    }
+
+    match /usuarios/{uid} {
+      // Cada usuario puede consultar su propio perfil; el administrador puede consultar todos.
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // Los roles y estados se asignan desde la consola por el administrador.
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /gestiones/{gestionId} {
+      // El administrador ve todas las gestiones; cada notificador solo las asignadas a su UID.
+      allow read: if isAdmin()
+        || (isNotifier() && resource.data.notificadorUid == request.auth.uid);
+
+      // Solo el administrador crea, asigna o elimina gestiones.
+      allow create, delete: if isAdmin();
+
+      // El notificador asignado solo puede cambiar el estado y la observación.
+      allow update: if isAdmin()
+        || (
+          isNotifier()
+          && resource.data.notificadorUid == request.auth.uid
+          && request.resource.data.notificadorUid == resource.data.notificadorUid
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['estado', 'observacion', 'fechaActualizacion'])
+          && request.resource.data.estado in ['Notificado', 'Entregado', 'Pagado']
+        );
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
