@@ -6,12 +6,45 @@
 <style>
 :root{--navy:#102b46;--blue:#1769aa;--cyan:#eaf4fb;--ink:#182635;--muted:#667789;--line:#e2e8ef;--bg:#f3f6fa;--green:#16845b;--amber:#a96608;--red:#b33d3d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{background:linear-gradient(115deg,#102b46,#174e78);color:white;padding:20px max(20px,calc((100% - 1250px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:12px;background:#ffffff1c;display:grid;place-items:center;font-size:24px}.top h1{font-size:20px;margin:0}.top p{margin:3px 0 0;color:#c6d8e8;font-size:13px}.demo{background:#fff2cc;color:#78500b;border-radius:30px;padding:7px 12px;font-weight:800;font-size:11px;white-space:nowrap}.shell{max-width:1250px;margin:22px auto;padding:0 18px}.notice{background:#fff8e8;border:1px solid #f0dba8;color:#78500b;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab,.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:650}.tab.active{background:var(--navy);border-color:var(--navy);color:white}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.small{padding:7px 10px;font-size:13px}.btn:focus,input:focus,select:focus{outline:3px solid #9ac9ee;outline-offset:1px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}.toolbar h2{margin:0;font-size:21px}.filters{display:flex;gap:8px;flex-wrap:wrap}.field{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--ink);min-width:145px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #18334b08}.metric .k{font-size:12px;color:var(--muted);font-weight:650}.metric .v{font-size:26px;font-weight:800;margin:7px 0 2px;letter-spacing:-.5px}.metric .sub{font-size:12px;color:var(--muted)}.section{margin-top:18px}.section h3{margin:0 0 12px;font-size:16px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.barrow{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;margin:13px 0;font-size:13px}.track{height:10px;background:#edf1f5;border-radius:20px;overflow:hidden}.fill{height:100%;background:#2778b9;border-radius:20px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7f9fb;color:#596b7c;font-size:11px;text-transform:uppercase;letter-spacing:.4px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:30px;font-size:11px;font-weight:750;background:#edf1f5;color:#566575}.pill.Notificado{background:#e8f2ff;color:#205f9b}.pill.Entregado{background:#e6f6ef;color:#14724d}.pill.Pagado{background:#fff2dc;color:#8a5708}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.formgrid label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.formgrid input,.formgrid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white}.form-actions{display:flex;gap:8px;align-items:end}.muted{color:var(--muted)}.hidden{display:none!important}.person{display:flex;justify-content:space-between;gap:10px;align-items:center}.person strong{display:block}.person small{color:var(--muted)}.mobilehint{font-size:12px;color:var(--muted);margin-top:8px}.footer{text-align:center;color:#8492a0;font-size:12px;padding:25px 0 35px}.empty{text-align:center;padding:28px;color:var(--muted)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}@media(max-width:560px){.top{padding:15px}.top h1{font-size:17px}.demo{font-size:10px}.shell{padding:0 12px;margin:14px auto}.grid{gap:9px}.card{padding:13px}.metric .v{font-size:22px}.formgrid{grid-template-columns:1fr}.barrow{grid-template-columns:90px 1fr 30px}.toolbar h2{font-size:18px}.field{flex:1;min-width:130px}}
+
+/* Acceso seguro: la aplicación permanece oculta hasta validar el perfil */
+.shell{display:none}
+body.authenticated .shell{display:block}
+.login-wrap{max-width:440px;margin:34px auto;padding:0 16px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 4px 18px #18334b0b}
+.login-card h2{margin:0 0 8px}.login-card p{color:var(--muted);font-size:13px}
+.login-card label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
+.login-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px}
+.login-card button{margin-top:16px;width:100%}
+.login-error{color:#b33d3d;font-size:13px;min-height:18px}
+.accountbar{display:none;align-items:center;gap:10px;color:white;font-size:12px}
+body.authenticated .accountbar{display:flex}
+.accountbar button{background:#fff;color:#102b46;border:0;border-radius:8px;padding:7px 10px;font-weight:700}
+.assigned-box{margin-top:16px}
 </style>
 </head>
 <body>
 <header class="top"><div class="brand"><div class="logo">🏛️</div><div><h1>Sistema Municipal</h1><p>Gestión y seguimiento de notificadores</p></div></div><span class="demo">DEMO · DATOS FICTICIOS</span></header>
+<section class="login-wrap" id="loginPanel">
+ <div class="login-card">
+  <h2>Ingreso al Sistema Municipal</h2>
+  <p>Ingresá con tu usuario autorizado. Cada persona verá únicamente la información permitida por su perfil.</p>
+  <form id="loginForm">
+   <label for="loginEmail">Correo electrónico</label>
+   <input id="loginEmail" type="email" autocomplete="username" required>
+   <label for="loginPassword">Contraseña</label>
+   <input id="loginPassword" type="password" autocomplete="current-password" required>
+   <button class="btn primary" type="submit">Ingresar</button>
+   <div class="login-error" id="loginError" role="alert"></div>
+  </form>
+ </div>
+</section>
+<div class="accountbar" id="accountBar" style="position:absolute;right:18px;top:95px;z-index:2">
+ <span id="accountName"></span><button id="logoutBtn" type="button">Cerrar sesión</button>
+</div>
+
 <main class="shell">
-<div class="notice"><b>Versión de presentación:</b> esta demostración utiliza datos inventados y guarda los movimientos solamente en este navegador. No cargues datos reales de contribuyentes.</div>
+<div class="notice"><b>Sistema conectado:</b> los movimientos se consultan desde Firestore según tu perfil. No ingreses datos reales hasta completar las pruebas y la autorización institucional.</div>
 <nav class="tabs" aria-label="Secciones">
 <button class="tab active" data-view="dashboard">Panel general</button><button class="tab" data-view="inmobiliario">Impuesto Inmobiliario</button><button class="tab" data-view="patente">Patente Comercial</button><button class="tab" data-view="notificadores">Notificadores</button><button class="tab" data-view="registro">Registrar gestión</button>
 </nav>
@@ -80,6 +113,220 @@ document.getElementById("entryForm").addEventListener("submit",e=>{e.preventDefa
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
 function resetDemo(){if(confirm("¿Restablecer todos los movimientos de esta demostración?")){rows=seed.map(x=>({...x}));save();render()}}
 function exportCSV(){const head=["Fecha","Tributo","Contribuyente ficticio","Notificador","Estado","Monto"];const lines=[head,...rows.map(x=>[x.date,x.tax,x.name,x.person,x.status,x.amount])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";"));const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="reporte-demo-municipal.csv";a.click();URL.revokeObjectURL(a.href)}
+
 render();
+window.__municipalSetRows = function(next){ rows = next; render(); window.__currentRecords = rows; };
+window.__municipalGetRows = function(){ return rows; };
+window.__municipalSetStaff = function(next){ staff = next; render(); };
+window.__municipalSetRole = function(role){ document.body.dataset.role = role; };
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, query, where, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC6mQkOeU_ol2Ctaqu5t7Z6GOC2el8qCAA",
+  authDomain: "muni-nemby2026.firebaseapp.com",
+  projectId: "muni-nemby2026",
+  storageBucket: "muni-nemby2026.firebasestorage.app",
+  messagingSenderId: "567955651174",
+  appId: "1:567955651174:web:5ed155706062e69a19cba7",
+  measurementId: "G-5HNBV60JDM"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+const loginPanel = document.getElementById("loginPanel");
+const accountName = document.getElementById("accountName");
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  loginError.textContent = "Verificando acceso…";
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    loginError.textContent = "";
+  } catch (error) {
+    loginError.textContent = "No se pudo ingresar. Verificá el correo y la contraseña, y que el dominio esté autorizado en Firebase.";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+async function loadRecords(user, role) {
+  let snap;
+  if (role === "administrador") {
+    snap = await getDocs(collection(db, "gestiones"));
+  } else {
+    const q = query(collection(db, "gestiones"), where("notificadorUid", "==", user.uid));
+    snap = await getDocs(q);
+  }
+  const list = snap.docs.map(d => {
+    const x = d.data();
+    return {
+      id: d.id,
+      date: x.fecha || "",
+      tax: x.tributo || "",
+      name: x.contribuyente || "Registro",
+      person: x.notificadorNombre || "",
+      status: x.estado || "Notificado",
+      amount: Number(x.monto || 0),
+      observacion: x.observacion || ""
+    };
+  });
+  window.__municipalSetRows(list);
+}
+
+async function loadStaffForAdmin() {
+  const snap = await getDocs(collection(db, "usuarios"));
+  const list = snap.docs.map(d => d.data())
+    .filter(x => x.activo === true && x.rol === "notificador" && x.nombre)
+    .map(x => ({name:x.nombre, active:true}));
+  if (list.length) window.__municipalSetStaff(list);
+}
+
+function addNotifierActions(user, records) {
+  let panel = document.getElementById("notifierActions");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "notifierActions";
+    panel.className = "card assigned-box";
+    panel.innerHTML = '<h3>Mis gestiones asignadas</h3><p class="mobilehint">Actualizá el estado de tus gestiones. Los cambios quedan registrados en la base central.</p><div id="assignedList"></div>';
+    document.getElementById("dashboard").appendChild(panel);
+  }
+  const host = document.getElementById("assignedList");
+  host.innerHTML = records.map(r => `
+    <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+      <b>${escapeHtml(r.name)}</b>
+      <div class="muted" style="font-size:12px">${escapeHtml(r.tax)} · ${escapeHtml(r.date)} · ${moneyText(r.amount)}</div>
+      <label style="display:block;font-size:12px;margin-top:8px">Estado</label>
+      <select data-status="${r.id}" class="field">
+        <option ${r.status==="Notificado"?"selected":""}>Notificado</option>
+        <option ${r.status==="Entregado"?"selected":""}>Entregado</option>
+        <option ${r.status==="Pagado"?"selected":""}>Pagado</option>
+      </select>
+      <input data-observation="${r.id}" class="field" style="width:100%;margin-top:7px" placeholder="Observación (opcional)" value="${escapeHtml(r.observacion)}">
+      <button class="btn primary small" data-save="${r.id}" style="margin-top:7px">Guardar actualización</button>
+    </div>`).join("") || '<p class="empty">No tenés gestiones asignadas todavía.</p>';
+  host.querySelectorAll("[data-save]").forEach(button => button.addEventListener("click", async () => {
+    const id = button.dataset.save;
+    const estado = host.querySelector('[data-status="'+id+'"]').value;
+    const observacion = host.querySelector('[data-observation="'+id+'"]').value.trim();
+    button.disabled = true;
+    try {
+      await updateDoc(doc(db,"gestiones",id), {
+        estado, observacion, fechaActualizacion: new Date().toISOString()
+      });
+      await loadRecords(user,"notificador");
+      const refreshed = window.__currentRecords || [];
+      addNotifierActions(user, refreshed);
+      alert("Gestión actualizada.");
+    } catch (e) {
+      alert("No se pudo guardar. Verificá tu conexión y los permisos de tu perfil.");
+      button.disabled = false;
+    }
+  }));
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function moneyText(n){return "Gs. "+Number(n||0).toLocaleString("es-PY");}
+
+async function handleEntry(event, user, role) {
+  if (event.target.id !== "entryForm") return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (role !== "administrador") {
+    alert("Solo el administrador puede crear y asignar gestiones.");
+    return;
+  }
+  const person = document.getElementById("who").value;
+  const staffSnap = await getDocs(query(collection(db,"usuarios"), where("nombre","==",person), where("rol","==","notificador"), where("activo","==",true)));
+  if (staffSnap.empty) {
+    alert("No existe una cuenta activa vinculada a este notificador. Primero hay que crear su usuario y perfil.");
+    return;
+  }
+  const notifierUid = staffSnap.docs[0].id;
+  const payload = {
+    tributo: document.getElementById("tax").value,
+    notificadorNombre: person,
+    notificadorUid,
+    estado: document.getElementById("status").value,
+    contribuyente: document.getElementById("taxpayer").value.trim(),
+    monto: Number(document.getElementById("amount").value),
+    fecha: document.getElementById("date").value,
+    observacion: "",
+    creadoPor: user.uid,
+    creadoEn: serverTimestamp(),
+    fechaActualizacion: new Date().toISOString()
+  };
+  try {
+    await addDoc(collection(db,"gestiones"),payload);
+    event.target.reset();
+    document.getElementById("date").value = new Date().toISOString().slice(0,10);
+    await loadRecords(user,role);
+    alert("Gestión guardada en la base central.");
+  } catch (e) {
+    alert("No se pudo guardar la gestión. Revisá los permisos de Firestore.");
+  }
+}
+
+let currentUser = null;
+let currentRole = null;
+let currentRecords = [];
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user) {
+    document.body.classList.remove("authenticated");
+    loginPanel.style.display = "block";
+    accountName.textContent = "";
+    document.getElementById("notifierActions")?.remove();
+    window.__municipalSetRows([]);
+    return;
+  }
+  try {
+    const profileSnap = await getDoc(doc(db,"usuarios",user.uid));
+    if (!profileSnap.exists() || profileSnap.data().activo !== true ||
+        !["administrador","notificador"].includes(profileSnap.data().rol)) {
+      await signOut(auth);
+      loginError.textContent = "Tu usuario no tiene un perfil municipal activo. Contactá al administrador.";
+      return;
+    }
+    const profile = profileSnap.data();
+    currentRole = profile.rol;
+    loginPanel.style.display = "none";
+    document.body.classList.add("authenticated");
+    accountName.textContent = (profile.nombre || user.email) + " · " + profile.rol;
+    document.querySelectorAll(".tab").forEach(tab => {
+      const allowed = currentRole === "administrador" || tab.dataset.view === "dashboard";
+      tab.style.display = allowed ? "" : "none";
+    });
+    document.querySelector(".demo").textContent = "SISTEMA CONECTADO";
+    document.querySelector(".notice").textContent = currentRole === "administrador"
+      ? "Acceso de administrador. Los registros se consultan desde la base central."
+      : "Acceso de notificador. Solo se muestran las gestiones asignadas a tu usuario.";
+    await loadRecords(user,currentRole);
+    currentRecords = window.__municipalGetRows ? window.__municipalGetRows() : [];
+    window.__currentRecords = currentRecords;
+    if (currentRole === "administrador") {
+      await loadStaffForAdmin();
+      document.getElementById("registro").style.display = "";
+      document.getElementById("notificadores").style.display = "";
+      document.getElementById("registro").querySelector("form").addEventListener("submit", e => handleEntry(e,user,currentRole), true);
+    } else {
+      document.getElementById("registro").style.display = "none";
+      document.getElementById("notificadores").style.display = "none";
+      addNotifierActions(user,currentRecords);
+    }
+  } catch (error) {
+    await signOut(auth);
+    loginError.textContent = "No se pudo validar tu perfil. Revisá la conexión y las reglas de Firestore.";
+  }
+});
+</script>
+
 </body></html>
