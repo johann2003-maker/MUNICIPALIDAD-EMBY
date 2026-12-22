@@ -153,7 +153,8 @@ loginForm.addEventListener("submit", async (event) => {
     await signInWithEmailAndPassword(auth, email, password);
     loginError.textContent = "";
   } catch (error) {
-    loginError.textContent = "No se pudo ingresar. Verificá el correo y la contraseña, y que el dominio esté autorizado en Firebase.";
+    console.error("Error al iniciar sesión:", error);
+    loginError.textContent = "No se pudo ingresar. Revisá la consola del navegador para ver el error exacto.";
   }
 });
 
