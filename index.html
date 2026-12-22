@@ -323,8 +323,9 @@ onAuthStateChanged(auth, async user => {
       addNotifierActions(user,currentRecords);
     }
   } catch (error) {
+    console.error("Error al validar el perfil municipal:", error);
+    loginError.textContent = "No se pudo validar tu perfil. Revisá la consola del navegador para ver el error exacto.";
     await signOut(auth);
-    loginError.textContent = "No se pudo validar tu perfil. Revisá la conexión y las reglas de Firestore.";
   }
 });
 </script>
