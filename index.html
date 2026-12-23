@@ -289,6 +289,7 @@ onAuthStateChanged(auth, async user => {
     window.__municipalSetRows([]);
     return;
   }
+  let etapa = "lectura del perfil";
   try {
     const profileSnap = await getDoc(doc(db,"usuarios",user.uid));
     if (!profileSnap.exists() || profileSnap.data().activo !== true ||
@@ -310,10 +311,12 @@ onAuthStateChanged(auth, async user => {
     document.querySelector(".notice").textContent = currentRole === "administrador"
       ? "Acceso de administrador. Los registros se consultan desde la base central."
       : "Acceso de notificador. Solo se muestran las gestiones asignadas a tu usuario.";
+    etapa = "lectura de gestiones";
     await loadRecords(user,currentRole);
     currentRecords = window.__municipalGetRows ? window.__municipalGetRows() : [];
     window.__currentRecords = currentRecords;
     if (currentRole === "administrador") {
+      etapa = "lectura de usuarios";
       await loadStaffForAdmin();
       document.getElementById("registro").style.display = "";
       document.getElementById("notificadores").style.display = "";
@@ -324,8 +327,8 @@ onAuthStateChanged(auth, async user => {
       addNotifierActions(user,currentRecords);
     }
   } catch (error) {
-    console.error("Error al validar el perfil municipal:", error);
-    loginError.textContent = "No se pudo validar tu perfil. Revisá la consola del navegador para ver el error exacto.";
+    console.error("Error durante " + etapa + ":", error);
+    loginError.textContent = "Error en " + etapa + ": " + (error.code || error.message || "error desconocido") + ".";
     await signOut(auth);
   }
 });
