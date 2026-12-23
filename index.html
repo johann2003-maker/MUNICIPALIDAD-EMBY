@@ -328,7 +328,7 @@ onAuthStateChanged(auth, async user => {
     }
   } catch (error) {
     console.error("Error durante " + etapa + ":", error);
-    loginError.textContent = "Error en " + etapa + ": " + (error.code || error.message || "error desconocido") + ".";
+    loginError.textContent = "Error en " + etapa + ": " + (error.code || "sin código") + " — " + (error.message || "sin detalle") + ".";
     await signOut(auth);
   }
 });
